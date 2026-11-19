@@ -1,0 +1,126 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{d}/documents {
+
+    function admin() {
+      return request.auth != null && request.auth.token.email == "raphaela.santos.creative@gmail.com";
+    }
+
+    function role() {
+      return get(/databases/$(d)/documents/profiles/$(request.auth.uid)).data.role;
+    }
+
+    function ativo() {
+      return admin() || role() != "removido";
+    }
+
+    function team() {
+      return request.auth != null && (admin() || role() == "equipe");
+    }
+
+    // ---- NOVO: acesso de clientes ----
+    function temPerfil() {
+      return request.auth != null && exists(/databases/$(d)/documents/profiles/$(request.auth.uid));
+    }
+    function clienteDe(cid) {
+      return temPerfil()
+        && get(/databases/$(d)/documents/profiles/$(request.auth.uid)).data.role == "cliente"
+        && get(/databases/$(d)/documents/profiles/$(request.auth.uid)).data.get('cid', '') == cid;
+    }
+    // Link sem login abre para quem tem o código; link com login só para a dona ou o cliente ligado
+    function aprovOk(token) {
+      let a = get(/databases/$(d)/documents/approvals/$(token)).data;
+      return a.get('login', false) != true
+        || (request.auth != null && (a.owner == request.auth.uid || clienteDe(a.get('cid', ''))));
+    }
+
+    match /users/{u}/{document=**} {
+      allow read, write: if request.auth != null && request.auth.uid == u;
+    }
+
+    match /answers/{a} {
+      allow create: if true;
+      allow read: if request.auth != null && request.auth.uid == resource.data.owner;
+      allow update: if request.auth != null && request.auth.uid == resource.data.owner && request.resource.data.owner == resource.data.owner;
+      allow delete: if request.auth != null && request.auth.uid == resource.data.owner;
+    }
+
+    match /profiles/{p} {
+      allow read: if request.auth != null;
+      allow create: if request.auth != null && request.auth.uid == p
+        && (request.resource.data.role == "social" || admin())
+        && (admin() || !('cid' in request.resource.data));
+      // Cada pessoa só edita o próprio perfil, sem mudar o papel nem o cliente ligado
+      allow update: if request.auth != null && (admin() || (request.auth.uid == p
+        && request.resource.data.role == resource.data.role
+        && request.resource.data.get('cid', '') == resource.data.get('cid', '')));
+    }
+
+    match /cards/{c} {
+      allow read: if request.auth != null && ativo() && (team() || resource.data.owner == request.auth.uid);
+      allow create: if request.auth != null && ativo() && (request.resource.data.owner == request.auth.uid || admin());
+      allow update, delete: if request.auth != null && ativo() && (resource.data.owner == request.auth.uid || admin());
+    }
+
+    match /labels/{l} {
+      allow read, write: if request.auth != null;
+    }
+
+    match /ponto/{x} {
+      allow read: if team();
+      allow create: if team() && request.resource.data.owner == request.auth.uid;
+      allow update, delete: if team() && (resource.data.owner == request.auth.uid || admin());
+    }
+
+    // ---- NOVO: espelho dos posts para o espaço do cliente (só você escreve) ----
+    match /portal/{cid}/posts/{pid} {
+      allow read: if admin() || clienteDe(cid);
+      allow write: if admin();
+    }
+
+    // APROVAÇÃO DE ARTES
+    match /approvals/{token} {
+      allow get: if resource.data.get('login', false) != true
+        || (request.auth != null && (resource.data.owner == request.auth.uid || clienteDe(resource.data.get('cid', ''))));
+      allow list: if request.auth != null
+        && (resource.data.owner == request.auth.uid || clienteDe(resource.data.get('cid', '')));
+      allow create: if request.auth != null && request.resource.data.owner == request.auth.uid;
+      allow delete: if request.auth != null && resource.data.owner == request.auth.uid;
+
+      allow update: if (request.auth != null && resource.data.owner == request.auth.uid)
+        || (request.resource.data.diff(resource.data).affectedKeys().hasOnly(['submitted'])
+            && request.resource.data.submitted != null
+            && request.resource.data.submitted.keys().hasAll(['t','round','ok','adj'])
+            && (resource.data.get('login', false) != true || clienteDe(resource.data.get('cid', ''))));
+
+      match /pieces/{pid} {
+        allow get, list: if aprovOk(token);
+        allow write: if request.auth != null
+          && get(/databases/$(d)/documents/approvals/$(token)).data.owner == request.auth.uid;
+      }
+
+      // Imagens das artes: cópia para tela (imgs) e arquivo original em partes (files)
+      match /imgs/{iid} {
+        allow get: if aprovOk(token);
+        allow write: if request.auth != null
+          && get(/databases/$(d)/documents/approvals/$(token)).data.owner == request.auth.uid;
+      }
+      match /files/{fid} {
+        allow get: if aprovOk(token);
+        allow write: if request.auth != null
+          && get(/databases/$(d)/documents/approvals/$(token)).data.owner == request.auth.uid;
+      }
+
+      match /responses/{pid} {
+        allow get: if aprovOk(token);
+        allow list, delete: if request.auth != null
+          && get(/databases/$(d)/documents/approvals/$(token)).data.owner == request.auth.uid;
+
+        allow create, update: if aprovOk(token)
+          && request.resource.data.keys().hasOnly(['s','pins','note','t','r','l','pt'])
+          && request.resource.data.s in ['pend','ok','adj']
+          && request.resource.data.pins.size() <= 30;
+      }
+    }
+  }
+}

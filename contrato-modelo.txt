@@ -1,0 +1,264 @@
+CREATIVE
+Contrato de Prestação de Serviços de Design para Redes Sociais
+Versão preliminar 1.1 | Outubro de 2026
+IMPORTANTE: Este documento é um modelo-base de contrato e deve ser revisado por um profissional jurídico antes de sua utilização.
+
+CONTRATO DE PRESTAÇÃO DE SERVIÇOS DE DESIGN PARA REDES SOCIAIS
+
+Pelo presente instrumento particular, de um lado:
+
+CONTRATADA: CREATIVE, {{ctd_nome}}, inscrita no CPF/CNPJ sob nº {{ctd_doc}}, com endereço em {{ctd_end}}, e-mail {{ctd_email}}, representada neste ato por {{ctd_rep}}.
+
+E, de outro lado:
+
+CONTRATANTE: {{cte_nome}}, inscrito(a) no CPF/CNPJ sob nº {{cte_doc}}, com endereço em {{cte_end}}, e-mail {{cte_email}}, telefone {{cte_tel}}.
+
+As partes resolvem celebrar o presente Contrato de Prestação de Serviços, conforme as cláusulas e condições a seguir.
+
+1. OBJETO DO CONTRATO
+1.1. O presente contrato tem como objeto a prestação de serviços de design e produção visual para redes sociais pela CONTRATADA, conforme o escopo contratado e descrito na proposta comercial ou no Anexo I.
+1.2. Os serviços poderão compreender:
+- Posts estáticos;
+- Carrosséis;
+- Stories;
+- Criativos para anúncios;
+- Peças visuais para campanhas;
+- Adaptações de peças;
+- Organização visual de conteúdos;
+- Direcionamento visual das peças contratadas;
+- Outros materiais de design previamente acordados entre as partes.
+1.3. Não estão incluídos, salvo contratação expressa e formalizada:
+- Gestão de redes sociais;
+- Planejamento estratégico completo de marketing;
+- Publicação ou agendamento de conteúdos;
+- Monitoramento de métricas;
+- Atendimento ao público e community management;
+- Gestão de tráfego pago;
+- Captação de fotografias ou vídeos;
+- Produção integral de textos e conteúdos;
+- Desenvolvimento de identidade visual completa ou branding;
+- Quaisquer serviços não descritos na proposta comercial.
+
+2. PROPOSTA COMERCIAL E ESCOPO
+2.1. A proposta comercial aprovada pelo CONTRATANTE integra este contrato e determina os serviços, quantidades, formatos, valores, prazos e condições específicas da contratação.
+2.2. A CONTRATADA não será obrigada a executar peças, formatos, serviços ou atividades que não estejam previstos no escopo aprovado.
+2.3. Qualquer solicitação adicional deverá ser avaliada pela CONTRATADA e poderá gerar cobrança complementar e alteração dos prazos.
+2.4. A execução de serviços adicionais dependerá de aprovação prévia do CONTRATANTE.
+
+3. OBRIGAÇÕES DA CONTRATADA
+São obrigações da CONTRATADA:
+3.1. Executar os serviços contratados com qualidade técnica, atenção aos detalhes e alinhamento às informações e referências fornecidas.
+3.2. Cumprir os prazos acordados, desde que o CONTRATANTE tenha cumprido suas obrigações de envio de materiais, informações, aprovações e pagamentos.
+3.3. Realizar revisão interna das peças antes do envio para aprovação.
+3.4. Comunicar ao CONTRATANTE eventuais dificuldades que possam comprometer os prazos ou a execução dos serviços.
+3.5. Manter sigilo sobre informações confidenciais recebidas durante a prestação dos serviços.
+3.6. Disponibilizar os arquivos finais conforme as condições estabelecidas neste contrato e na proposta comercial.
+
+4. OBRIGAÇÕES DO CONTRATANTE
+São obrigações do CONTRATANTE:
+4.1. Fornecer briefing, textos, informações, imagens, logotipos, referências e demais materiais necessários à execução dos serviços.
+4.2. Garantir que os materiais enviados estejam corretos, atualizados e autorizados para utilização.
+4.3. Conferir cuidadosamente as peças e verificar informações como textos, datas, nomes, telefones, endereços, valores e demais dados antes da aprovação.
+4.4. Enviar solicitações de ajustes de forma clara e organizada, respeitando os limites contratados.
+4.5. Realizar os pagamentos nas condições e datas estabelecidas.
+4.6. Responder às solicitações de informações, aprovações e complementações necessárias à continuidade do trabalho.
+4.7. Garantir que possui os direitos ou autorizações necessários para o uso de imagens, fontes, marcas, textos e demais materiais fornecidos à CONTRATADA.
+
+5. ENVIO DE CONTEÚDO E INÍCIO DOS PRAZOS
+5.1. Para demandas mensais, o CONTRATANTE deverá encaminhar os conteúdos e materiais com antecedência mínima de 30 (trinta) dias em relação ao período previsto para utilização.
+5.2. Para demandas semanais, o prazo mínimo de envio será de 7 (sete) dias corridos antes da data prevista para utilização.
+5.3. O prazo de produção padrão será de até 5 (cinco) dias úteis, contados a partir do recebimento de todos os materiais necessários e da validação da demanda pela CONTRATADA.
+5.4. O recebimento parcial de informações ou materiais não inicia a contagem do prazo de produção.
+5.5. Caso sejam identificadas informações ausentes, incorretas ou insuficientes, a CONTRATADA poderá solicitar complementações. Enquanto a demanda estiver incompleta, permanecerá pendente e o prazo de produção não será iniciado ou poderá ser reprogramado.
+5.6. Atrasos no envio de materiais pelo CONTRATANTE poderão ocasionar alterações na programação e nas datas de entrega, sem que isso configure descumprimento contratual da CONTRATADA.
+
+6. DEMANDAS URGENTES
+6.1. Solicitações com prazo inferior a 5 (cinco) dias úteis serão consideradas urgentes.
+6.2. A aceitação de demandas urgentes dependerá da disponibilidade da CONTRATADA e de consulta à programação de produção.
+6.3. A CONTRATADA não será obrigada a aceitar solicitações urgentes que comprometam entregas já programadas.
+6.4. Caso seja necessário, poderá ser apresentada cobrança adicional pela urgência, mediante aprovação prévia do CONTRATANTE.
+
+7. PRODUÇÃO, PRÉVIA E APROVAÇÃO
+7.1. Após a produção e revisão interna, as peças serão encaminhadas ao CONTRATANTE para avaliação.
+7.2. A apresentação das peças poderá ocorrer por meio de um arquivo PDF denominado “Prévia de Conteúdo & Direção Visual” ou por outro formato acordado entre as partes.
+7.3. A aprovação deverá ser comunicada por escrito, por meio dos canais de atendimento utilizados entre as partes.
+7.4. A ausência de resposta não será considerada aprovação automática das peças.
+7.5. A demora na avaliação ou aprovação poderá impactar as datas de entrega e a programação das etapas seguintes.
+7.6. A CONTRATADA poderá solicitar uma confirmação expressa de aprovação antes de disponibilizar os arquivos finais.
+
+8. AJUSTES E ALTERAÇÕES
+8.1. Cada peça contratada contempla 1 (uma) rodada de ajustes.
+8.2. A rodada de ajustes deverá contemplar as solicitações do CONTRATANTE relacionadas à peça apresentada, respeitando o briefing e o direcionamento inicialmente aprovado.
+8.3. Quando o CONTRATANTE atuar como Social Media Manager ou agência, a rodada contemplará também os ajustes solicitados pelo cliente final, desde que estejam dentro do escopo e do direcionamento original.
+8.4. A rodada poderá ser enviada de forma conjunta ou fracionada, desde que respeite os prazos e a programação do pacote contratado.
+8.5. Serão considerados serviços adicionais, sujeitos a orçamento complementar:
+- Alterações que modifiquem o conceito inicialmente aprovado;
+- Mudanças significativas de briefing após o início da produção;
+- Substituição integral de textos ou materiais que alterem a estrutura da peça;
+- Novas versões não previstas na contratação;
+- Rodadas adicionais de ajustes;
+- Solicitações que ultrapassem o escopo contratado.
+8.6. Correções de erros comprovadamente cometidos pela CONTRATADA não serão contabilizadas como rodada de ajustes.
+8.7. Solicitações de ajustes deverão respeitar o ciclo contratado e a disponibilidade da CONTRATADA.
+
+9. PRAZOS DE APROVAÇÃO E ENTREGA
+9.1. As datas de entrega serão definidas e comunicadas ao CONTRATANTE antes do início da produção.
+9.2. Os prazos estabelecidos referem-se a datas de entrega, não incluindo horário específico, salvo acordo expresso.
+9.3. Caso ocorra algum imprevisto que comprometa uma entrega, a CONTRATADA deverá comunicar o CONTRATANTE e informar uma nova previsão.
+9.4. Atrasos decorrentes da falta de materiais, informações, pagamentos ou aprovações do CONTRATANTE poderão alterar o cronograma originalmente estabelecido.
+
+10. ENTREGA E DISPONIBILIZAÇÃO DOS ARQUIVOS
+10.1. Os arquivos finais serão disponibilizados por meio do Google Drive ou de outra ferramenta acordada entre as partes.
+10.2. A entrega compreenderá os arquivos finais nos formatos previstos na proposta comercial.
+10.3. Arquivos editáveis, projetos abertos, templates e arquivos-fonte não estão incluídos na contratação padrão, salvo previsão expressa na proposta comercial.
+10.4. Após a disponibilização dos arquivos, o CONTRATANTE deverá confirmar o recebimento.
+10.5. O CONTRATANTE será responsável por baixar, armazenar e manter cópias de segurança dos arquivos recebidos.
+10.6. Os arquivos finais disponibilizados no Drive permanecerão acessíveis por tempo indeterminado, sem prazo fixo de expiração ou exclusão automática.
+10.7. A disponibilização por tempo indeterminado não representa garantia de armazenamento perpétuo ou de disponibilidade ininterrupta da plataforma, considerando possíveis falhas técnicas, alterações de serviço ou situações alheias ao controle da CONTRATADA.
+10.8. Caso ocorra alguma situação que possa comprometer o acesso aos arquivos, a CONTRATADA buscará comunicar o CONTRATANTE e, quando tecnicamente possível, permitir a recuperação ou o download dos materiais.
+
+11. VALORES E CONDIÇÕES DE PAGAMENTO
+11.1. Os valores dos serviços serão definidos na proposta comercial aprovada pelo CONTRATANTE.
+11.2. Salvo condição diferente expressamente acordada, o pagamento será realizado da seguinte forma:
+- 50% (cinquenta por cento) na contratação, como entrada;
+- 50% (cinquenta por cento) após a entrega de todas as peças contratadas.
+11.3. O início da produção estará condicionado à confirmação do pagamento da entrada e ao recebimento dos materiais necessários.
+11.4. O saldo restante deverá ser quitado após a disponibilização de todas as peças previstas no pacote.
+11.5. O não recebimento de conteúdos ou a demora do CONTRATANTE em fornecer informações não elimina a obrigação de pagamento das condições já contratadas, observadas as disposições legais aplicáveis.
+11.6. Em caso de atraso no pagamento, será concedido prazo de tolerância de 3 (três) dias corridos, contados a partir do dia seguinte ao vencimento.
+11.7. Após o prazo de tolerância, poderão incidir multa moratória de 2% (dois por cento) sobre o valor em atraso e juros de mora de 1% (um por cento) ao mês, calculados proporcionalmente ao período de atraso, respeitados os limites legais aplicáveis.
+11.8. Persistindo a inadimplência após o prazo de tolerância, a CONTRATADA poderá suspender temporariamente a produção e as entregas até a regularização dos valores pendentes.
+11.9. A suspensão decorrente de inadimplência poderá ocasionar reprogramação dos prazos de entrega, conforme a disponibilidade da CONTRATADA.
+
+12. VIGÊNCIA E VALIDADE DOS PACOTES
+12.1. Cada pacote contratado terá validade de 30 (trinta) dias, contados a partir da data de início estabelecida entre as partes.
+12.2. As peças contratadas deverão ser solicitadas e executadas dentro do ciclo correspondente.
+12.3. Peças não utilizadas durante o ciclo não serão automaticamente transferidas para o período seguinte, convertidas em créditos ou reembolsadas, ressalvadas hipóteses de descumprimento contratual da CONTRATADA ou direitos assegurados pela legislação.
+12.4. A utilização do pacote depende do envio dos conteúdos e materiais pelo CONTRATANTE, respeitando os prazos e condições estabelecidos neste contrato.
+12.5. Alterações solicitadas após o encerramento do ciclo estarão sujeitas à avaliação da CONTRATADA, disponibilidade e eventual contratação adicional.
+
+13. RENOVAÇÃO E CONTINUIDADE
+13.1. A primeira contratação será considerada um ciclo inicial, sem obrigação automática de continuidade.
+13.2. Ao final do primeiro ciclo, as partes poderão avaliar a continuidade da parceria.
+13.3. Havendo confirmação de continuidade por ambas as partes, a contratação passará a funcionar em regime recorrente, com renovação automática a cada ciclo de 30 (trinta) dias, conforme as condições comerciais vigentes e os limites legais aplicáveis.
+13.4. Alterações de valores, escopo, quantidades ou condições comerciais deverão ser comunicadas e aprovadas pelo CONTRATANTE antes de sua aplicação.
+
+14. CANCELAMENTO E RESCISÃO
+14.1. Durante o primeiro ciclo, a contratação poderá ser encerrada ao término do período contratado, sem obrigação de renovação.
+14.2. Após a confirmação da parceria recorrente, qualquer uma das partes poderá solicitar o encerramento mediante aviso prévio mínimo de 30 (trinta) dias.
+14.3. O aviso prévio será contado a partir do início do ciclo seguinte ao ciclo vigente no momento da comunicação.
+14.4. Durante o período de aviso prévio, permanecem válidas as obrigações de pagamento, envio de conteúdos, produção e entrega, conforme o escopo contratado.
+14.5. Em caso de encerramento antecipado, as partes deverão apurar os valores devidos pelos serviços executados, compromissos assumidos e condições comerciais aplicáveis, respeitados os direitos previstos em lei.
+14.6. O contrato poderá ser rescindido por qualquer uma das partes em caso de descumprimento relevante das obrigações contratuais, mediante comunicação à outra parte e oportunidade de regularização quando cabível.
+14.7. A inadimplência poderá justificar a suspensão dos serviços e, conforme a gravidade e persistência do descumprimento, a rescisão contratual.
+14.8. Nenhuma disposição desta cláusula afasta direitos de cancelamento ou arrependimento assegurados ao CONTRATANTE pela legislação aplicável.
+
+15. PROPRIEDADE INTELECTUAL E DIREITOS DE USO
+15.1. Após a quitação integral dos valores contratados, o CONTRATANTE terá autorização para utilizar as peças finais produzidas pela CONTRATADA nas finalidades relacionadas à contratação.
+15.2. A autorização de uso não inclui a transferência automática de arquivos editáveis, métodos de trabalho, templates internos, estruturas de criação ou ferramentas próprias da CONTRATADA.
+15.3. Arquivos editáveis e projetos abertos poderão ser negociados separadamente, mediante acordo específico.
+15.4. Elementos de terceiros utilizados nas peças, como fontes, imagens, ilustrações, fotografias e recursos licenciados, continuarão sujeitos às respectivas licenças e condições de uso.
+15.5. O CONTRATANTE não poderá revender, sublicenciar ou comercializar isoladamente as peças produzidas, fora das finalidades normais de uso da sua comunicação, sem autorização expressa quando necessária.
+15.6. A CONTRATADA não será responsável por usos dos materiais que extrapolem as autorizações ou licenças aplicáveis.
+
+16. UTILIZAÇÃO DOS TRABALHOS EM PORTFÓLIO
+16.1. A CONTRATADA poderá utilizar as peças desenvolvidas para fins de portfólio, divulgação institucional e apresentação de seus serviços, desde que não haja proibição expressa do CONTRATANTE antes do início dos trabalhos.
+16.2. A divulgação respeitará informações confidenciais e não deverá expor materiais ainda não publicados pelo CONTRATANTE.
+16.3. Caso o CONTRATANTE não autorize a divulgação, deverá comunicar essa decisão por escrito antes do início da produção.
+16.4. Eventual autorização de portfólio poderá ser revogada para divulgações futuras, mediante solicitação por escrito, observadas as publicações já realizadas e os direitos legalmente aplicáveis.
+
+17. CONFIDENCIALIDADE
+17.1. As partes comprometem-se a manter sigilo sobre informações comerciais, estratégicas, financeiras, operacionais e demais dados confidenciais compartilhados durante a relação contratual.
+17.2. As informações recebidas não poderão ser utilizadas para finalidades diferentes da execução deste contrato, salvo autorização expressa ou obrigação legal.
+17.3. A obrigação de confidencialidade permanecerá válida mesmo após o encerramento da contratação, enquanto as informações mantiverem caráter confidencial.
+
+18. PROTEÇÃO DE DADOS — LGPD
+18.1. As partes comprometem-se a cumprir a legislação aplicável de proteção de dados pessoais, especialmente a Lei nº 13.709/2018 (Lei Geral de Proteção de Dados — LGPD).
+18.2. Os dados pessoais eventualmente compartilhados serão utilizados apenas para finalidades relacionadas à execução contratual, comunicação, cobrança e cumprimento de obrigações legais.
+18.3. As partes deverão adotar medidas razoáveis de segurança para evitar acesso, uso ou compartilhamento não autorizado dos dados.
+18.4. Caso ocorra incidente relevante envolvendo dados pessoais relacionados à contratação, as partes deverão cooperar para atender às obrigações legais aplicáveis.
+
+19. LIMITAÇÃO DE RESPONSABILIDADE
+19.1. A CONTRATADA compromete-se a executar os serviços de design conforme o escopo contratado, mas não garante resultados específicos de alcance, engajamento, crescimento de seguidores, vendas, conversões ou desempenho comercial.
+19.2. Os resultados de publicações e campanhas dependem de fatores externos à prestação dos serviços de design, incluindo estratégia, conteúdo, público, plataforma, investimento e execução do CONTRATANTE ou de terceiros.
+19.3. A CONTRATADA não será responsável por informações incorretas fornecidas ou aprovadas pelo CONTRATANTE, desde que tenha executado o trabalho conforme os materiais recebidos.
+19.4. Esta cláusula não exclui responsabilidades que não possam ser afastadas ou limitadas pela legislação aplicável.
+
+20. COMUNICAÇÃO ENTRE AS PARTES
+20.1. As comunicações relacionadas à contratação poderão ocorrer por WhatsApp, e-mail ou outro canal acordado entre as partes.
+20.2. Solicitações, aprovações, alterações de escopo e demais decisões poderão ser formalizadas por esses canais, desde que seja possível identificar os envolvidos e o conteúdo da comunicação.
+20.3. As partes comprometem-se a manter seus dados de contato atualizados.
+
+21. INDEPENDÊNCIA ENTRE AS PARTES
+21.1. O presente contrato não estabelece vínculo empregatício, sociedade, associação, representação comercial ou relação de subordinação entre as partes.
+21.2. Cada parte será responsável por suas próprias obrigações fiscais, trabalhistas, previdenciárias e administrativas, conforme a legislação aplicável.
+
+22. CASO FORTUITO E FORÇA MAIOR
+22.1. Nenhuma das partes será responsabilizada por atrasos ou impossibilidade de cumprimento de obrigações decorrentes de eventos imprevisíveis ou inevitáveis, alheios ao seu controle, nos termos da legislação aplicável.
+22.2. A parte afetada deverá comunicar a outra assim que possível, buscando alternativas razoáveis para minimizar os impactos.
+
+23. DISPOSIÇÕES GERAIS
+23.1. Qualquer alteração deste contrato deverá ser acordada entre as partes por escrito.
+23.2. A eventual tolerância de uma parte em relação ao descumprimento de alguma obrigação não representará renúncia de direito ou alteração automática do contrato.
+23.3. Caso alguma disposição seja considerada inválida, as demais cláusulas permanecerão em vigor, na medida permitida pela legislação.
+23.4. A proposta comercial aprovada, o Anexo I e eventuais aditivos integram este contrato.
+23.5. Este instrumento poderá ser assinado fisicamente ou por meio eletrônico, observados os requisitos legais aplicáveis.
+
+24. FORO
+24.1. As partes elegem o foro da comarca de {{foro}} para resolver eventuais controvérsias decorrentes deste contrato, respeitadas as regras legais de competência e proteção do consumidor, quando aplicáveis.
+
+E, por estarem de acordo, as partes assinam o presente instrumento.
+
+CONTRATADA — CREATIVE
+Nome/Representante: {{ctd_rep}}
+CPF/CNPJ: {{ctd_doc}}
+Assinatura: ______________________________________
+
+CONTRATANTE
+Nome/Razão Social: {{cte_nome}}
+CPF/CNPJ: {{cte_doc}}
+Assinatura: ______________________________________
+
+Data: ____/____/________
+
+
+ANEXO I — DADOS DA CONTRATAÇÃO
+Este anexo deverá ser preenchido em cada contratação e integra o contrato principal.
+
+1. Modalidade de contratação
+{{m1}}Atacado — Social Media Manager
+{{m2}}Atacado — Agência
+{{m3}}Varejo — Cliente final
+{{m4}}Projeto pontual
+{{m5}}Personalizado
+
+2. Serviços contratados
+Descrição dos serviços: {{serv}}
+Quantidade de peças: {{qtd}}
+Formatos: {{fmt}}
+Descrição complementar do escopo: {{compl}}
+
+3. Condições financeiras
+Valor total: R$ {{vtotal}}
+Entrada (50%): R$ {{ent}}
+Saldo (50%): R$ {{saldo}}
+Data de pagamento da entrada: {{dt_ent}}
+Data prevista para pagamento do saldo: {{dt_saldo}}
+
+4. Prazos e ciclo
+Data de início: {{dt_ini}}
+Data de encerramento do ciclo: {{dt_fim}}
+Prazo de entrega acordado: {{prazo}}
+
+5. Condições adicionais
+{{adic}}
+
+6. Autorização para divulgação em portfólio
+{{p1}}Autorizo a Creative a divulgar as peças produzidas em seu portfólio, respeitando as condições deste contrato.
+{{p2}}Não autorizo a divulgação das peças produzidas.
+
+7. Aceite
+Ao aprovar este anexo, o CONTRATANTE declara estar ciente do escopo, valores, prazos e condições específicas da contratação.
+CONTRATANTE: ______________________________________
+CONTRATADA: _______________________________________
+Data: ____/____/________

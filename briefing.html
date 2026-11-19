@@ -1,0 +1,42 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Briefing · Creative</title>
+<link rel="icon" href="logo-creative.png"><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+:root{--olive:#4f5b3a;--star:#c95407;--brown:#42251b;--ink:#161412;--sand:#d8cfc4;--bg:#efe9e1;--card:#faf6f0;--ln:#42251b26;--mut:#6f5f55;--sh:polygon(50% 0,58% 36%,92% 18%,64% 42%,100% 50%,64% 58%,92% 82%,58% 64%,50% 100%,42% 64%,8% 82%,36% 58%,0 50%,36% 42%,8% 18%,42% 36%)}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Bricolage Grotesque",system-ui,sans-serif;padding-bottom:calc(40px + env(safe-area-inset-bottom,0px))}
+.hd{background:linear-gradient(180deg,var(--ink),#2a1710);color:var(--sand);position:relative;overflow:hidden;padding:calc(env(safe-area-inset-top,0px) + 22px) 24px 48px}
+.hd::after{content:"";position:absolute;right:-70px;top:-50px;width:280px;height:280px;background:linear-gradient(140deg,var(--star),#9a4108 60%,var(--brown));clip-path:var(--sh);opacity:.9;animation:sp 80s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.hd .in{max-width:640px;margin:auto;position:relative;z-index:1}.hd img{height:42px;display:block}
+h1{font:600 clamp(36px,9vw,60px)/1 "Bricolage Grotesque";letter-spacing:-.04em;color:#f3eee7;margin-top:36px}
+#who{display:inline-block;margin-top:14px;padding:4px 14px;border:1px solid #ffffff2e;border-radius:99px;font-size:14px;color:var(--sand)}#who:empty{display:none}
+.lead{margin-top:14px;color:#d8cfc4b8;max-width:440px}
+.pb{position:sticky;top:0;z-index:5;background:#efe9e1f2;backdrop-filter:blur(10px);border-bottom:1px solid var(--ln);padding:calc(env(safe-area-inset-top,0px) + 12px) 24px 12px}
+.pb div{max-width:640px;margin:auto;display:flex;align-items:center;gap:14px;font-size:14px;font-weight:500}.pb i{flex:1;height:6px;border-radius:9px;background:var(--ln);overflow:hidden}.pb i span{display:block;height:100%;width:0;background:var(--star);border-radius:9px;transition:width .5s cubic-bezier(.2,.8,.2,1)}
+.b{max-width:640px;margin:28px auto 0;padding:0 24px}
+.q{display:grid;grid-template-columns:34px 1fr;gap:6px 14px;background:var(--card);border:1px solid var(--ln);border-radius:18px;padding:18px;margin-bottom:14px;transition:border-color .2s,box-shadow .2s}
+.q:focus-within{border-color:var(--olive);box-shadow:0 10px 26px #16141214}.q.er{border-color:#a8392f}
+.n{width:34px;height:34px;border-radius:50%;background:var(--sand);color:var(--brown);display:grid;place-items:center;font-weight:700;font-size:14px;transition:.3s}.q.ok .n{background:var(--olive);color:#fff}
+.qt{font-weight:600;font-size:17px;line-height:1.3;padding-top:4px}.qt b{color:var(--star)}
+textarea{grid-column:2;width:100%;font:inherit;color:var(--ink);background:#fff;border:1.5px solid var(--ln);border-radius:12px;padding:11px 13px;resize:none;min-height:84px;overflow:hidden}
+textarea:focus-visible{outline:2px solid var(--star);outline-offset:2px}
+button{margin-top:10px;background:var(--olive);color:#fff;border:0;border-radius:12px;padding:15px 28px;font:600 16px "Bricolage Grotesque";cursor:pointer;transition:background .2s,transform .2s;width:100%}button:hover{background:#3c462d}button:active{transform:scale(.98)}
+#er{color:#a8392f;font-weight:600;margin-top:12px;min-height:24px}
+.th{text-align:center;padding:30px 0}.th svg{width:96px;height:96px}.th circle{fill:none;stroke:var(--star);stroke-width:3;stroke-dasharray:340;stroke-dashoffset:340;animation:dr 1s .1s forwards}.th path{fill:none;stroke:var(--olive);stroke-width:5;stroke-linecap:round;stroke-dasharray:60;stroke-dashoffset:60;animation:dr .5s .9s forwards}@keyframes dr{to{stroke-dashoffset:0}}
+.th h2{font:600 38px/1.05 "Bricolage Grotesque";letter-spacing:-.03em;margin:18px 0 8px}.th p{color:var(--mut)}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition:none!important}}
+</style></head><body>
+<header class="hd"><div class="in"><img src="logo-creative.png" alt="Creative"><h1>Briefing</h1><span id="who"></span><p class="lead">Leva alguns minutos. Quanto mais você contar, melhor fica o resultado.</p></div></header>
+<div class="pb"><div><span id="pt">0 de 0</span><i><span id="pp"></span></i></div></div>
+<div class="b" id="b"><div id="f"></div><button id="s">Enviar respostas</button><p id="er"></p></div>
+<script src="firebase-config.js"></script><script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+<script>var P=new URLSearchParams(location.search),QS=[];try{QS=JSON.parse(P.get("q")||"[]")}catch(e){}
+document.title=(P.get("t")||"Briefing")+" · Creative";document.querySelector("h1").textContent=P.get("t")||"Briefing";document.getElementById("who").textContent=P.get("c")||"";
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+document.getElementById("f").innerHTML=QS.map(function(q,i){var r=/\*\s*$/.test(q);return "<label class='q' id='w"+i+"'><span class='n'>"+(i+1)+"</span><span class='qt'>"+esc(q.replace(/\*\s*$/,""))+(r?" <b>*</b>":"")+"</span><textarea rows='3' id='q"+i+"' data-r='"+(r?1:0)+"'></textarea></label>"}).join("");
+function prog(){var d=0;QS.forEach(function(q,i){var t=document.getElementById("q"+i),ok=t.value.trim()!=="";if(ok)d++;document.getElementById("w"+i).classList.toggle("ok",ok)});document.getElementById("pt").textContent=d+" de "+QS.length;document.getElementById("pp").style.width=(QS.length?d/QS.length*100:0)+"%"}
+document.getElementById("f").addEventListener("input",function(e){var t=e.target;t.style.height="auto";t.style.height=Math.max(84,t.scrollHeight)+"px";t.parentNode.classList.remove("er");document.getElementById("er").textContent="";prog()});prog();
+firebase.initializeApp(FB);var db=firebase.firestore();
+document.getElementById("s").onclick=function(){var qa=[],ok=true,first=null;QS.forEach(function(q,i){var t=document.getElementById("q"+i);if(t.dataset.r=="1"&&!t.value.trim()){ok=false;t.parentNode.classList.add("er");if(!first)first=t}qa.push({q:q.replace(/\*\s*$/,""),a:t.value})});
+if(!ok){document.getElementById("er").textContent="Preencha as perguntas marcadas com *.";first.scrollIntoView({behavior:"smooth",block:"center"});first.focus();return}
+db.collection("answers").add({owner:P.get("o"),cliente:P.get("c")||"",titulo:P.get("t")||"",t:Date.now(),qa:qa}).then(function(){document.getElementById("b").innerHTML="<div class='th'><svg viewBox='0 0 120 120'><circle cx='60' cy='60' r='54'/><path d='M38 62l16 16 30-34'/></svg><h2>Obrigada!</h2><p>Suas respostas foram enviadas. A Creative já vai começar a preparar tudo.</p></div>";window.scrollTo({top:0,behavior:"smooth"})}).catch(function(err){document.getElementById("er").textContent="Não foi possível enviar ("+(err&&err.code?err.code:"erro")+"). Tente novamente ou avise a Creative."})};</script></body></html>
