@@ -72,6 +72,12 @@ service cloud.firestore {
       allow update, delete: if team() && (resource.data.owner == request.auth.uid || admin());
     }
 
+    // ---- Perfil e contadores do espaço do cliente (visão geral da social media; só você escreve) ----
+    match /portal/{cid} {
+      allow read: if admin() || clienteDe(cid);
+      allow write: if admin();
+    }
+
     // ---- NOVO: espelho dos posts para o espaço do cliente (só você escreve) ----
     match /portal/{cid}/posts/{pid} {
       allow read: if admin() || clienteDe(cid);
