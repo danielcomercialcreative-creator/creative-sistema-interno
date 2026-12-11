@@ -253,7 +253,48 @@ Object.assign(B,{async bkx(){
   }catch(e){alert("Não consegui gerar o backup completo ("+(e&&e.code||e&&e.message||"erro")+"). Seus dados não foram alterados.")}
   finally{if(btn){btn.disabled=false;btn.textContent="⬇ Baixar backup"}}
   return false}});
-document.addEventListener("change",e=>{if(e.target.id=="bki"&&e.target.files[0]){const r=new FileReader();r.onload=()=>{try{const o=JSON.parse(r.result);if(!o.S)throw 0;if(!confirm("Restaurar este backup? Isso substitui os dados atuais."))return;S=o.S;norm();LIB=o.LIB||[];LIB.forEach(libSave);save();render();toast("Backup restaurado ✓")}catch(x){alert("Arquivo de backup inválido.")}};r.readAsText(e.target.files[0])}});
+/* Restauração sem perda: antes de gravar, baixa uma cópia do estado atual; depois só grava (merge), nunca apaga. */
+function bkDownload(data,name){const b=new Blob([JSON.stringify(data)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),60000)}
+/* Grava em lotes limitados por número de operações e por tamanho (limite do Firestore). Sempre com merge: nada é apagado. */
+async function bkPutAll(items,refOf,dataOf){
+  let ok=0,fail=0,batch=null,ops=0,bytes=0;
+  const flush=async()=>{if(!batch)return;try{await batch.commit();ok+=ops}catch(e){fail+=ops}batch=null;ops=0;bytes=0};
+  for(const it of items){
+    const data=dataOf?dataOf(it):it.d;const size=JSON.stringify(data).length;
+    if(!batch)batch=db.batch();
+    if(ops>=100||bytes+size>4000000)await flush(),batch=db.batch();
+    batch.set(refOf(it),data,{merge:true});ops++;bytes+=size;
+  }
+  await flush();
+  return {ok,fail};
+}
+async function bkRestoreFull(o){
+  const mine=(o.approvals||[]).filter(a=>a.d&&a.d.owner==uid);
+  const n=k=>Array.isArray(o[k])?o[k].length:0;
+  const msg="Restaurar este backup?\n\nNenhum dado será apagado. Itens com o mesmo código serão atualizados com o conteúdo do backup. Perfis de acesso não são alterados.\n\nAntes, o sistema baixa uma cópia do estado atual.\n\nCards: "+n("cards")+" · Etiquetas: "+n("labels")+" · Briefings: "+(o.answers||[]).filter(x=>x.d&&x.d.owner==uid).length+" · Links de aprovação: "+mine.length+" · Ponto: "+n("ponto")+" · Biblioteca: "+(o.LIB||[]).length;
+  if(!confirm(msg))return;
+  try{const snap=await bkFull();bkDownload(snap,"backup-antes-da-restauracao-"+ld()+".json")}
+  catch(e){alert("Não consegui gerar a cópia de segurança do estado atual. A restauração foi cancelada e nada foi alterado.");return}
+  if(o.S){S=o.S;norm();save()}
+  (o.LIB||[]).forEach(libSave);
+  const res={};
+  res.cards=await bkPutAll(o.cards||[],it=>db.doc("cards/"+it.id));
+  res.labels=await bkPutAll(o.labels||[],it=>db.doc("labels/"+it.id));
+  res.ponto=await bkPutAll(o.ponto||[],it=>db.doc("ponto/"+it.id));
+  res.answers=await bkPutAll((o.answers||[]).filter(x=>x.d&&x.d.owner==uid),it=>db.doc("answers/"+it.id));
+  let ap={ok:0,fail:0};
+  for(const a of mine){
+    const r=await bkPutAll([a],x=>db.doc("approvals/"+x.id),x=>x.d);ap.ok+=r.ok;ap.fail+=r.fail;
+    for(const c of ["pieces","responses","imgs","files"]){
+      const rr=await bkPutAll(a.subs&&a.subs[c]||[],it=>db.doc("approvals/"+a.id+"/"+c+"/"+it.id));ap.ok+=rr.ok;ap.fail+=rr.fail;
+    }
+  }
+  res.approvals=ap;
+  const fails=Object.values(res).reduce((s,r)=>s+r.fail,0);
+  render();
+  alert(fails?"Restauração concluída com "+fails+" item(ns) com erro. Confira as regras do Firestore e tente de novo. Os itens que deram certo foram mantidos.":"Backup restaurado ✓. Nada foi apagado.");
+}
+document.addEventListener("change",e=>{if(e.target.id=="bki"&&e.target.files[0]){const r=new FileReader();r.onload=()=>{try{const o=JSON.parse(r.result);if(!o.S)throw 0;if(o.v>=2)return bkRestoreFull(o);if(!confirm("Restaurar este backup antigo? Ele não traz cards, briefings nem links de aprovação. Antes, o sistema baixa uma cópia do estado atual."))return;bkFull().then(s=>bkDownload(s,"backup-antes-da-restauracao-"+ld()+".json")).then(()=>{S=o.S;norm();LIB=o.LIB||[];LIB.forEach(libSave);save();render();toast("Backup restaurado ✓")}).catch(()=>alert("Não consegui gerar a cópia de segurança. Nada foi alterado."))}catch(x){alert("Arquivo de backup inválido.")}};r.readAsText(e.target.files[0])}});
 /* ---------- DESFAZER / REFAZER GLOBAL ---------- */
 let UND=[],RED=[],LASTS=null,lastSaveAt=0,UNDOING=false;
 const _save0=window.save;
