@@ -122,6 +122,20 @@ const addD=(s,n)=>{const d=s?new Date(s+"T12:00:00"):new Date();d.setDate(d.getD
 const TIPOS=[["agencia","Agência"],["sm","Social media"],["final","Cliente final"]],PRIOS=[["alta","Alta"],["media","Média"],["baixa","Baixa"]];
 const tipoL=c=>(TIPOS.find(x=>x[0]==c.tipo)||[0,"Sem tipo"])[1],prioL=c=>(PRIOS.find(x=>x[0]==c.prio)||[0,"Média"])[1];
 const selOpts=(list,val)=>list.map(x=>`<option value="${x[0]}" ${x[0]==val?"selected":""}>${x[1]}</option>`).join("");
+/* Contador de peças: conta os conteúdos do quadro que já passaram da produção. Agência não tem limite; SM e cliente final usam o total do pacote. */
+const COTA_FEITAS=["Aprovação","Agendado","Publicado"];
+function cotaInfo(c){const feitas=QC.filter(x=>x.cliente==c.n&&COTA_FEITAS.includes(x.status)).length,agencia=c.tipo=="agencia";return {feitas,agencia,lim:agencia?0:(+c.qtot||0)}}
+function cotaBanner(c){
+  const k=cotaInfo(c);
+  let h=`<div class="card" style="margin-bottom:14px"><div class="ch"><h2 style="font-size:17px">Contador de peças</h2><span class="badge">${tipoL(c)}</span></div>`;
+  if(k.agencia)return h+`<p class="note"><b>${k.feitas}</b> peças feitas pelo quadro de conteúdos. Agência não tem limite de peças.</p></div>`;
+  if(!k.lim)return h+`<p class="note">${k.feitas} peças feitas. Defina o total de artes do pacote para acompanhar a cota.</p></div>`;
+  const falta=Math.max(0,k.lim-k.feitas),pct=Math.min(100,k.feitas/k.lim*100);
+  h+=`<p style="margin:0 0 6px"><b>${k.feitas}</b> de ${k.lim} peças feitas · faltam ${falta}</p><div class="bar"><span style="width:${pct}%"></span></div>`;
+  if(k.feitas>=k.lim&&!c.p)h+=`<p class="neg" style="margin:10px 0 0"><b>O PACOTE DE ${c.n.toUpperCase()} CHEGOU AO FIM. VENCIMENTO EM ABERTO: A PRODUÇÃO CONTINUA APENAS APÓS O PAGAMENTO DO NOVO PACOTE.</b></p>`;
+  else if(k.feitas>=k.lim/2&&k.feitas<k.lim)h+=`<p class="note" style="margin:10px 0 0">Já estamos na metade das artes desenvolvidas.</p>`;
+  return h+"</div>";
+}
 function cdef(c){if(!c.id)c.id=nid();if(!c.cor)c.cor=PAL[Math.max(0,S.clientes.indexOf(c))%PAL.length];if(c.vs===undefined)c.vs=c.v;if(c.p&&!c.pgm&&!(c.pg&&c.pg.length)&&c.v>0){c.pg=[{id:nid(),d:ld(),v:c.v,n:"Recebido (marcado antes)"}]}c.pgm=true;if(c.vhs===undefined)c.vhs=c.vh||0;const D={st:"Ativo",tipo:"",prio:"media",mod:"pacote",qtot:0,pg:[],vh:0,hrs:[],pk:{nome:"",ini:"",fim:"",prox:"",venc:"",forma:""},qt:[0,0,0,0,0],ent:[],hist:[],cyc:[],ct:{email:"",tel:"",seg:"",cid:"",ini:"",links:"",obs:""}};for(const k in D)if(c[k]===undefined)c[k]=JSON.parse(JSON.stringify(D[k]));for(const k in D.pk)if(c.pk[k]===undefined)c.pk[k]="";for(const k in D.ct)if(c.ct[k]===undefined)c.ct[k]="";return c}
 const cHrs=c=>c.hrs.filter(x=>!c.pk.ini||x.d>=c.pk.ini).reduce((t,x)=>t+x.h,0),cPago=c=>c.pg.filter(x=>!c.pk.ini||x.d>=c.pk.ini).reduce((t,x)=>t+x.v,0),cSync=c=>{if(c.mod=="hora")c.v=Math.round((+c.vh||0)*cHrs(c)*100)/100;c.pago=Math.round(cPago(c)*100)/100;c.p=c.v>0&&c.pago>=c.v-0.004};
 const _calc0=calc;window.calc=function(){S.clientes.forEach(c=>{cdef(c);cSync(c)});return _calc0()};
@@ -138,7 +152,7 @@ const fm=FMTS.map((n,j)=>`<tr><td>${n}</td><td><input type="number" min="0" data
 const HI=C.hist.map(h=>`<div class="row"><span><span class="badge">${esc(h.t)}</span> ${esc(h.txt)}</span><small>${fdt(h.d)}</small></div>`).join("")||`<p class="note">Nenhuma alteração registrada.</p>`;
 const CY=C.cyc.map(y=>`<div class="row"><span>${fdt(y.ini)} a ${fdt(y.fim)}</span><span>${R(y.v)} · pago ${R(y.pg||0)} · ${y.mod=="hora"?N(y.hh||0)+" h":cSum(y.en)+" artes"}</span></div>`).join("")||`<p class="note">Nenhum ciclo anterior.</p>`;
 const kp=H?[["Valor da hora",R(C.vh),"g"],["Horas no ciclo",N(hc)+" h",""],["A cobrar no ciclo",R(C.v),"g"]]:[["Valor do pacote",R(C.v),"g"],["Artes entregues no ciclo",ens+(ct?" de "+ct:""),""],["Custo por arte entregue",ens?R(C.v/ens):"—","g"]];
-return `<p><button class="btn ghost" data-cvb="1">← Todos os clientes</button></p>
+return `<p><button class="btn ghost" data-cvb="1">← Todos os clientes</button></p>${cotaBanner(C)}
 <div class="card" style="margin-bottom:14px"><div class="ch" style="align-items:flex-start;flex-wrap:wrap"><div><span class="badge ${C.st=="Ativo"?"g":"a"}">${C.st}</span> <span class="badge ${H?"a":"g"}">${H?"Cobrança por hora":"Pacote fechado"}</span><div style="font-size:clamp(28px,6vw,42px);font-weight:700;line-height:1.1;margin-top:6px">${esc(C.n)}</div><small>${esc(C.h)}${C.pk.nome?" · "+esc(C.pk.nome):""}</small></div><div class="f" style="min-width:230px;margin:0"><label class="lab">Situação<select data-cdf="st">${opt(["Ativo","Pausado","Encerrado"],C.st)}</select></label><label class="lab">Tipo de cliente<select data-cdf="tipo"><option value="" ${!C.tipo?"selected":""}>Não definido</option>${selOpts(TIPOS,C.tipo)}</select></label><label class="lab">Prioridade<select data-cdf="prio">${selOpts(PRIOS,C.prio)}</select></label></div></div>
 <div class="kpi">${kp.map(x=>`<div class="k ${x[2]}"><small>${x[0]}</small><b>${x[1]}</b></div>`).join("")}<div class="k"><small>Renovação</small><b>${C.pk.fim?(d<0?"venceu":d==0?"hoje":d+" dias"):"—"}</b></div><div class="k g"><small>Já pago</small><b>${R(C.pago)}</b></div><div class="k"><small>A receber</small><b class="${C.v-C.pago>0.004?"neg":"pos"}">${R(Math.max(0,C.v-C.pago))}</b></div></div>
 <p style="margin:0"><button class="btn sm ${C.p?"ok":""}" data-pay="${i}">${C.p?"Recebido ✓":"Marcar como recebido"}</button> <button class="btn ghost sm" data-ccon="${i}">Criar contrato</button> <button class="btn" data-csave="1">💾 Salvar cadastro</button></p></div>
