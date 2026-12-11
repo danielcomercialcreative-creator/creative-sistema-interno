@@ -224,7 +224,35 @@ function agSoon(){const so=AG.off,sc2=AG.c;AG.off={};AG.c="";const a=ld(),it=agI
 document.addEventListener("keydown",e=>{if(e.key!="Enter")return;const t=e.target;if(t.id=="lp"||t.id=="le"){const b=$("lin");if(b)b.click();return}if(t.tagName!="INPUT"||["file","checkbox","date","time"].includes(t.type))return;const f=t.closest(".f");if(!f)return;const b=f.querySelector("button[id]");if(b){e.preventDefault();b.click()}});
 /* ---------- BACKUP ---------- */
 const _cfg=V.config;V.config=()=>_cfg()+`<section class="card" style="margin-top:14px"><div class="ch"><h2 style="font-size:17px">Backup dos seus dados</h2></div><p class="note">Seus dados ficam salvos na nuvem (Firebase), então atualizar o site não apaga nada. Baixe uma cópia de segurança de vez em quando.</p><p><button class="btn" id="bkx">⬇ Baixar backup</button> <label class="btn ghost" style="display:inline-block;cursor:pointer">⬆ Restaurar backup<input type="file" id="bki" accept=".json" style="display:none"></label></p></section>`;
-Object.assign(B,{bkx(){const b=new Blob([JSON.stringify({v:1,t:Date.now(),S,LIB,PT})],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="backup-creative-"+ld()+".json";a.click();return false}});
+/* Backup completo: além de S, LIB e PT, guarda as coleções do Firestore que antes ficavam de fora.
+   A restauração antiga (chave S) continua funcionando, pois as chaves originais foram mantidas. */
+async function bkColl(path){const q=await db.collection(path).get();return q.docs.map(d=>({id:d.id,d:d.data()}))}
+async function bkFull(){
+  const out={v:2,t:Date.now(),S,LIB,PT};
+  out.cards=await bkColl("cards");
+  out.labels=await bkColl("labels");
+  out.profiles=await bkColl("profiles");
+  out.ponto=await bkColl("ponto");
+  out.answers=(await db.collection("answers").where("owner","==",uid).get()).docs.map(d=>({id:d.id,d:d.data()}));
+  out.approvals=[];
+  const ap=await db.collection("approvals").where("owner","==",uid).get();
+  for(const a of ap.docs){
+    const subs={};
+    for(const c of ["pieces","responses","imgs","files"]) subs[c]=await bkColl("approvals/"+a.id+"/"+c);
+    out.approvals.push({id:a.id,d:a.data(),subs});
+  }
+  return out;
+}
+Object.assign(B,{async bkx(){
+  const btn=document.getElementById("bkx");if(btn){btn.disabled=true;btn.textContent="Gerando backup…"}
+  try{
+    const data=await bkFull();
+    const b=new Blob([JSON.stringify(data)],{type:"application/json"}),a=document.createElement("a");
+    a.href=URL.createObjectURL(b);a.download="backup-creative-"+ld()+".json";a.click();
+    setTimeout(()=>URL.revokeObjectURL(a.href),60000);
+  }catch(e){alert("Não consegui gerar o backup completo ("+(e&&e.code||e&&e.message||"erro")+"). Seus dados não foram alterados.")}
+  finally{if(btn){btn.disabled=false;btn.textContent="⬇ Baixar backup"}}
+  return false}});
 document.addEventListener("change",e=>{if(e.target.id=="bki"&&e.target.files[0]){const r=new FileReader();r.onload=()=>{try{const o=JSON.parse(r.result);if(!o.S)throw 0;if(!confirm("Restaurar este backup? Isso substitui os dados atuais."))return;S=o.S;norm();LIB=o.LIB||[];LIB.forEach(libSave);save();render();toast("Backup restaurado ✓")}catch(x){alert("Arquivo de backup inválido.")}};r.readAsText(e.target.files[0])}});
 /* ---------- DESFAZER / REFAZER GLOBAL ---------- */
 let UND=[],RED=[],LASTS=null,lastSaveAt=0,UNDOING=false;
