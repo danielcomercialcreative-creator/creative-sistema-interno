@@ -261,6 +261,8 @@ else if(a=="revoke"){db.doc("profiles/"+id).update({role:"social",cid:""}).then(
 var _r2=window.render;window.render=function(){if(typeof ROLE!=="undefined"&&ROLE=="cliente"){if(!window.__hh){window.__hh=1;var sv="";try{sv=sessionStorage.getItem("cxtab")||""}catch(x){}if(location.hash=="#aprovar")tab="aprovar";else if(sv&&allowed(sv))tab=sv}}_r2.apply(this,arguments);if(typeof ROLE!=="undefined"&&ROLE=="cliente"){try{sessionStorage.setItem("cxtab",tab)}catch(x){}}if(tab=="portal"){ptInit();if(SMC&&(SMC.sm||SMC.vg)&&SMV=="aprov")acInit()}else if(tab=="aprovar")acInit()};
 try{render()}catch(e){}
 }catch(err){console.warn("espaco-cliente:",err)}})();
+/* Ao abrir o sistema, publica o perfil de todos os clientes com acesso (uma vez por carregamento), para o espaço do cliente não ficar sem prévia. */
+(function(){var prev=window.render;window.render=function(){var r=prev.apply(this,arguments);if(typeof ROLE!=="undefined"&&ROLE=="admin"&&db&&uid&&!window.__mpd){window.__mpd=1;(S.clientes||[]).filter(function(c){return c.portal}).forEach(function(c){mirrorProfile(c)})}return r}})();
 /* Bio e logo dos subclientes (cadastro da social media): salvam no cadastro e publicam na prévia. */
 document.addEventListener("input",function(e){var t=e.target;if(!t.hasAttribute||!t.hasAttribute("data-sbio"))return;var c=typeof curC==="function"?curC():null;var s=c&&(c.subs||[]).find(function(x){return x.id==t.getAttribute("data-sbio")});if(s){s.bio=t.value;save()}});
 document.addEventListener("change",function(e){var t=e.target;if(!t.hasAttribute)return;
