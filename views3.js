@@ -125,6 +125,14 @@ const selOpts=(list,val)=>list.map(x=>`<option value="${x[0]}" ${x[0]==val?"sele
 /* Contador de peças: conta os conteúdos do quadro que já passaram da produção. Agência não tem limite; SM e cliente final usam o total do pacote. */
 const COTA_FEITAS=["Aprovação","Agendado","Publicado"];
 function cotaInfo(c){const feitas=QC.filter(x=>x.cliente==c.n&&COTA_FEITAS.includes(x.status)).length,agencia=c.tipo=="agencia";return {feitas,agencia,lim:agencia?0:(+c.qtot||0)}}
+/* Contador geral para a visão de Aprovações: total de todos os clientes e, abaixo, o contador de cada um. */
+function contadorGeral(){
+  const cl=(S.clientes||[]).filter(c=>c.tipo=="agencia"||(+c.qtot>0)).sort((a,b)=>cliPrio(a.n)-cliPrio(b.n));
+  if(!cl.length)return "";
+  const lim=cl.filter(c=>c.tipo!="agencia");
+  const total=lim.reduce((s,c)=>s+(+c.qtot||0),0),feitas=lim.reduce((s,c)=>s+cotaInfo(c).feitas,0),pct=total?Math.min(100,feitas/total*100):0;
+  return `<section class="card" style="margin-bottom:14px"><div class="ch"><h2 style="font-size:17px">Contador geral de peças</h2></div><p style="margin:0 0 6px"><b>${feitas}</b> de ${total} peças dos pacotes · faltam ${Math.max(0,total-feitas)}</p><div class="bar"><span style="width:${pct}%"></span></div>${cl.length>lim.length?`<p class="note" style="margin:6px 0 0">Agências não entram no total, pois não têm limite.</p>`:""}</section>`+cl.map(c=>cotaBanner(c)).join("");
+}
 function cotaBanner(c){
   const k=cotaInfo(c);
   let h=`<div class="card" style="margin-bottom:14px"><div class="ch"><h2 style="font-size:17px">Contador de peças</h2><span class="badge">${tipoL(c)}</span></div>`;
@@ -132,7 +140,7 @@ function cotaBanner(c){
   if(!k.lim)return h+`<p class="note">${k.feitas} peças feitas. Defina o total de artes do pacote para acompanhar a cota.</p></div>`;
   const falta=Math.max(0,k.lim-k.feitas),pct=Math.min(100,k.feitas/k.lim*100);
   h+=`<p style="margin:0 0 6px"><b>${k.feitas}</b> de ${k.lim} peças feitas · faltam ${falta}</p><div class="bar"><span style="width:${pct}%"></span></div>`;
-  if(k.feitas>=k.lim&&!c.p)h+=`<p class="neg" style="margin:10px 0 0"><b>O PACOTE DE ${c.n.toUpperCase()} CHEGOU AO FIM. VENCIMENTO EM ABERTO: A PRODUÇÃO CONTINUA APENAS APÓS O PAGAMENTO DO NOVO PACOTE.</b></p>`;
+  if(k.feitas>=k.lim&&!c.p)h+=`<p class="neg" style="margin:10px 0 0"><b>O PACOTE DE ${esc(c.n.toUpperCase())} CHEGOU AO FIM. VENCIMENTO EM ABERTO: A PRODUÇÃO CONTINUA APENAS APÓS O PAGAMENTO DO NOVO PACOTE.</b></p>`;
   else if(k.feitas>=k.lim/2&&k.feitas<k.lim)h+=`<p class="note" style="margin:10px 0 0">Já estamos na metade das artes desenvolvidas.</p>`;
   return h+"</div>";
 }
